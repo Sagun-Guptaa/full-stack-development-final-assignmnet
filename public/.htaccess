@@ -1,0 +1,38 @@
+# Student Record Management System - Public Folder Routing
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Set base - this is the actual base since we're in public/
+RewriteBase /
+
+# Prevent directory listing
+Options -Indexes
+
+# Set default page
+DirectoryIndex index.php
+
+# Do not process actual files or directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Route all requests to index.php
+RewriteRule ^(.*)$ index.php?page=$1 [QSA,L]
+
+# Cache control for static assets
+<FilesMatch "\.(jpg|jpeg|png|gif|ico|css|js|svg|woff|woff2)$">
+    Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>
+
+# Prevent access to sensitive files
+<FilesMatch "\.(sql|md|txt|env|conf|json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set security headers
+Header set X-Content-Type-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+

@@ -1,0 +1,27 @@
+# Student Record Management System - Root Apache Configuration
+# Redirect all requests to the public folder
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# If request is to a file or directory, pass it through
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirect all traffic to public folder
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Security headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+
+# Prevent access to sensitive files
+<FilesMatch "\.(sql|md|txt|env|conf|json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+

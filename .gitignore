@@ -1,0 +1,43 @@
+# Composer
+/vendor/
+composer.lock
+composer.phar
+
+# PHP
+*.php~
+*.phtml~
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.netbeans/
+
+# OS
+Thumbs.db
+.DS_Store
+.env.local
+.env.*.local
+
+# Cache
+/cache/
+.cache/
+
+# Testing
+/coverage/
+.phpunit.result.cache
+
+# Logs
+*.log
+logs/
+
+# Build
+/build/
+/dist/
